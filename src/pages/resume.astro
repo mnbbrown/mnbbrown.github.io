@@ -17,9 +17,7 @@ const jsonLd = {
 };
 ---
 
-<Base page="Resume">
-  <meta name="robots" content="noindex, nofollow" slot="head" />
-  <link rel="canonical" href="https://matthewbrown.io" slot="head" />
+<Base page="Resume" title="Resume" noindex schema={jsonLd}>
   <div>    
     <div style="margin-bottom: 2rem">
       <p>
@@ -212,5 +210,4 @@ const jsonLd = {
   </div>
 
   <!-- Add structured data -->
-  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 </Base>

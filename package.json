@@ -10,16 +10,19 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/check": "^0.9.6",
-    "@astrojs/mdx": "^4.3.13",
-    "@astrojs/rss": "^4.0.15",
-    "@astrojs/sitemap": "^3.7.0",
-    "astro": "^5.17.1",
-    "marked": "^17.0.1",
-    "sharp": "^0.34.5",
-    "typescript": "^5.9.3"
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/mdx": "^8.2.0",
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource/figtree": "^5.3.1",
+    "@napi-rs/canvas": "^1.2.1",
+    "astro": "^7.5.1",
+    "marked": "^18.4.1",
+    "sharp": "^0.35.6",
+    "typescript": "^6.0.3"
   },
   "devDependencies": {
-    "@astrojs/partytown": "^2.1.4"
-  }
+    "@astrojs/partytown": "^2.1.9"
+  },
+  "packageManager": "pnpm@12.6.0"
 }

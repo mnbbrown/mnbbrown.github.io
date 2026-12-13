@@ -1,58 +1,16 @@
 ---
-import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+import BaseHead from '../components/BaseHead.astro';
 import '../styles/global.css';
-import PostHog from '../components/posthog.astro'
+import PostHog from '../components/posthog.astro';
+import type { ComponentProps } from 'astro/types';
 
-interface Props {
-  title?: string;
-  description?: string;
-  page?: string;
-}
-
-// Ensure we have a proper canonical URL with https://
-const { title, page = "Blog", description = SITE_DESCRIPTION } = Astro.props;
-// Format pathname correctly by removing trailing slash if not homepage
-const pathname = Astro.url.pathname === '/' ? '/' : Astro.url.pathname.replace(/\/$/, '');
-const canonicalURL = new URL(pathname, Astro.site);
-const renderedTitle = title ? `${title} - ${SITE_TITLE}` : SITE_TITLE;
+type Props = ComponentProps<typeof BaseHead> & { page?: string };
+const { page = 'Blog', ...metadata } = Astro.props;
 ---
-
 <!doctype html>
 <html lang="en">
   <head>
-    <!-- Global Metadata -->
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <link rel="sitemap" href="/sitemap-index.xml" />
-    <link rel="icon" type="image/png" href="/favicon.png" />
-    <meta name="generator" content={Astro.generator} />
-  
-    <!-- Canonical URL -->
-    <link rel="canonical" href={canonicalURL.toString()} />
-  
-    <!-- Primary Meta Tags -->
-    <title>{renderedTitle}</title>
-    <meta name="title" content={renderedTitle} />
-    {description && <meta name="description" content={description} />}
-    <meta name="author" content="Matthew Brown" />
-    <meta name="robots" content="index, follow" />
-    <link rel="alternate" type="application/rss+xml" href="/feed.xml" title={SITE_TITLE} />
-  
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content={canonicalURL.toString()} />
-    <meta property="og:title" content={renderedTitle} />
-    {description && <meta property="og:description" content={description} />}
-  
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content={canonicalURL.toString()} />
-    <meta property="twitter:title" content={renderedTitle} />
-    {description && <meta property="twitter:description" content={description} />}
-    
-    <!-- Allow pages to add additional head elements -->
-    <slot name="head" />
-
+    <BaseHead {...metadata} />
     <!-- Google Analytics -->
     <script
       type="text/partytown"

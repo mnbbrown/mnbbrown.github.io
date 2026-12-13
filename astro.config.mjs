@@ -10,7 +10,7 @@ export default defineConfig({
   integrations: [
     mdx(),
     sitemap({
-      filter: (page) => !page.includes("/resume"),
+      filter: (page) => new URL(page).pathname !== "/resume",
     }),
     // https://www.kevinzunigacuellar.com/blog/google-analytics-in-astro/
     partytown({

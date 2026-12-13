@@ -10,6 +10,7 @@ export async function GET(context) {
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
     site: context.site,
+    trailingSlash: false,
     items: posts
       .filter((a) => !a.data.draft)
       .sort(
@@ -26,7 +27,7 @@ export async function GET(context) {
 
         return {
           title: post.data.title,
-          link: buildBlogPath(post.slug),
+          link: buildBlogPath(post.id),
           pubDate: post.data.publishedDate,
           description: post.data.description || "",
           content,

@@ -4,39 +4,11 @@ import Base from '../layouts/Base.astro';
 
 import FormattedDate from '../components/FormattedDate.astro';
 
-type Props = CollectionEntry<'blog'>['data'];
-
-const { title, publishedDate, description } = Astro.props;
-
-// Format date for structured data
-const isoDate = publishedDate.toISOString();
-
-// Create JSON-LD for BlogPosting schema
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  "headline": title,
-  "datePublished": isoDate,
-  "dateModified": isoDate,
-  "description": description || "",
-  "author": {
-    "@type": "Person",
-    "name": "Matthew Brown",
-    "url": "https://matthewbrown.io"
-  },
-  "publisher": {
-    "@type": "Person",
-    "name": "Matthew Brown",
-    "url": "https://matthewbrown.io"
-  },
-  "mainEntityOfPage": {
-    "@type": "WebPage",
-    "@id": Astro.url.href
-  }
-};
+type Props = CollectionEntry<'blog'>['data'] & { id: string };
+const { title, publishedDate, description, id } = Astro.props;
 ---
 
-<Base title={title} description={description}>
+<Base {title} {description} article={{ id, publishedDate }}>
   <article>
     <h1>
       {title}
@@ -46,9 +18,6 @@ const jsonLd = {
       <slot />
     </div>
   </article>
-
-  <!-- Add structured data -->
-  <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 </Base>
 
 <style is:global>

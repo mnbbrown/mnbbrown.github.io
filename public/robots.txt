@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /~partytown/
+Disallow: /~partytown-files/
+Disallow: /*~partytown*
+Allow: /
+
+Sitemap: https://matthewbrown.io/sitemap-index.xml
