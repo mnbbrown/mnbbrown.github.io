@@ -1,5 +1,5 @@
 ---
-import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+import { AUTHOR, SITE_TITLE, SITE_DESCRIPTION } from '../consts';
 
 interface Props {
   title?: string;
@@ -15,10 +15,9 @@ const pageTitle = title ? `${title} - ${SITE_TITLE}` : SITE_TITLE;
 const image = new URL(`/social/${article?.id ?? 'index'}.png`, Astro.site).href;
 const alt = article ? pageTitle : `${SITE_TITLE}'s Blog`;
 const published = article?.publishedDate.toISOString();
-const author = { '@type': 'Person', name: SITE_TITLE, url: Astro.site?.href };
 const structured = article ? {
   '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title,
-  datePublished: published, description, author, publisher: author, image,
+  datePublished: published, description, author: AUTHOR, publisher: { '@id': AUTHOR['@id'] }, image,
   mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
 } : schema;
 ---
@@ -26,6 +25,7 @@ const structured = article ? {
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>{pageTitle}</title>
 <link rel="canonical" href={canonical} />
+{article && <link rel="alternate" type="text/markdown" href={`${canonical}.md`} />}
 <link rel="sitemap" href="/sitemap-index.xml" />
 <link rel="alternate" type="application/rss+xml" href="/feed.xml" title={SITE_TITLE} />
 <meta name="generator" content={Astro.generator} />

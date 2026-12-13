@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import { getCollection } from 'astro:content';
 import { groupBy, buildBlogPath } from '../helpers';
-import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+import { AUTHOR, SITE_TITLE, SITE_DESCRIPTION } from '../consts';
 
 const postsByCategory = groupBy((await getCollection('blog')).
   filter(item => item.data.category && !item.data.draft).
@@ -18,14 +18,7 @@ const jsonLd = {
   "name": SITE_TITLE,
   "description": SITE_DESCRIPTION,
   "url": Astro.site?.toString() || "https://matthewbrown.io",
-  "potentialAction": {
-    "@type": "SearchAction",
-    "target": {
-      "@type": "EntryPoint",
-      "urlTemplate": "https://www.google.com/search?q=site:matthewbrown.io {search_term_string}"
-    },
-    "query-input": "required name=search_term_string"
-  }
+  publisher: AUTHOR,
 };
 ---
 <Base schema={jsonLd}>

@@ -41,11 +41,11 @@ What I really wanted was an `http.Client` and an `http.Handler` and to not have 
 
 ## Tailcat + QUIC
 
-The obvious solution is to install Tailscale on both machines and run the HTTP server on the tailnet. What I didn't realise until recently is that you can embed the bits of Tailscale needed to do this in a Go application without either machine having to join a tailnet.
+I could have installed Tailscale on both machines. Instead I'm running HTTP/3 between them without either machine joining a tailnet.
 
 [Tailcat](https://github.com/tailscale/tailcat) handles NAT traversal and WireGuard encryption. Traffic can go via a DERP relay while the peers establish a direct connection.
 
-Conveniently, the connection returned by `DialUDPPort` implements `net.PacketConn`, which is what `quic.Dial` expects.
+The neat bit is that `DialUDPPort` returns a connection that implements `net.PacketConn`. I can pass it straight to `quic.Dial` in [quic-go](https://github.com/quic-go/quic-go) and run HTTP/3 over it.
 
 The client side of a custom `http3.Transport.Dial` looks something like this (error handling and cleanup omitted):
 

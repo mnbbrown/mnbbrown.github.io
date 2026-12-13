@@ -1,4 +1,5 @@
 ---
+import { AUTHOR } from '../consts';
 import Base from '../layouts/Base.astro';
 import Role from '../components/ResumeRole.astro';
 import Company from '../components/ResumeCompany.astro';
@@ -6,14 +7,8 @@ import Company from '../components/ResumeCompany.astro';
 // Create Person schema for SEO
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Matthew Brown",
-  "jobTitle": "Head of Engineering",
-  "url": "https://matthewbrown.io",
-  "sameAs": [
-    "https://github.com/mnbbrown",
-    "https://www.linkedin.com/in/mnbbrown"
-  ]
+  ...AUTHOR,
+  jobTitle: 'Head of Engineering',
 };
 ---
 
